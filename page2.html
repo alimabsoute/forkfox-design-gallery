@@ -1,0 +1,1078 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForkFox â€” Collateral Gallery (24 Formats)</title>
+<link rel="icon" type="image/png" href="./forkfox-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#070707;color:#fff;font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,h5,h6{font-family:'Geologica',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:transparent;color:inherit}
+
+.page-nav{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);padding:1rem clamp(1rem,3vw,2rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.pn-brand{display:flex;align-items:center;gap:.65rem}
+.pn-brand .lg{width:30px;height:30px;border-radius:8px;background:#FA2A52;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pn-brand .lg img{width:22px;height:22px}
+.pn-brand .t{font-family:'Geologica',sans-serif;font-weight:900;font-size:1rem}
+.pn-brand .t .fox{color:#F97316}
+.pn-brand .sep{color:rgba(255,255,255,.15);margin:0 .35rem}
+.pn-brand .sub{font-size:.78rem;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:.02em}
+.pn-links{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.pn-links a{padding:.55rem 1rem;border-radius:100px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.08);transition:all .25s}
+.pn-links a:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+.pn-links a.back{background:#FA2A52;color:#fff;border-color:#FA2A52}
+.pn-links a.back:hover{background:#e0234a}
+.dl-all-btn{padding:.55rem 1.1rem;border-radius:100px;font-size:.75rem;font-weight:700;background:linear-gradient(135deg,#FA2A52,#F97316);color:#fff;border:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:.4rem}
+.dl-all-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(250,42,82,.4)}
+.dl-all-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.intro{padding:clamp(4rem,9vw,7rem) clamp(1.25rem,4vw,2rem) clamp(2.5rem,5vw,4rem);text-align:center;position:relative;overflow:hidden}
+.intro::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(249,115,22,.18),transparent 60%);pointer-events:none}
+.intro>*{position:relative;z-index:1}
+.intro-eyebrow{display:inline-block;padding:.4rem 1rem;border-radius:100px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.3);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#F97316;margin-bottom:1.5rem}
+.intro h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;margin-bottom:1rem;letter-spacing:-.03em}
+.intro h1 em{font-style:normal;color:#F97316}
+.intro .lede{max-width:600px;margin:0 auto;color:rgba(255,255,255,.55);font-size:clamp(.9rem,1.8vw,1.1rem);line-height:1.65}
+
+.sec{padding:clamp(2rem,4vw,3.5rem) clamp(1rem,3vw,2rem);max-width:1440px;margin:0 auto}
+.sec-head{margin-bottom:clamp(1.5rem,3vw,2.5rem);padding:0 .5rem}
+.sec-label{display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:#FA2A52;margin-bottom:.6rem;padding:.28rem .8rem;border-radius:100px;border:1px solid rgba(250,42,82,.3);background:rgba(250,42,82,.08)}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.4rem}
+.sec-head p{color:rgba(255,255,255,.45);font-size:.88rem;line-height:1.65}
+
+/* Grid â€” mixed ratios, auto-fill with min 280px */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:clamp(.8rem,1.5vw,1.2rem);align-items:start}
+.tile{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .3s ease;position:relative;display:flex;flex-direction:column}
+.tile:hover{transform:translateY(-4px);border-color:rgba(250,42,82,.35);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(250,42,82,.1)}
+.tile-preview{position:relative;overflow:hidden;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.06)}
+.tile-preview>*{position:absolute;inset:0}
+.tile-body{padding:.9rem 1rem 1rem}
+.tile-num{font-size:.6rem;font-weight:800;color:#FA2A52;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.28rem;font-family:'Geologica',sans-serif}
+.tile-title{font-size:.95rem;font-weight:700;margin-bottom:.25rem;color:#fff;font-family:'Geologica',sans-serif}
+.tile-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.5}
+.tile::after{content:'â¤¢';position:absolute;top:.7rem;right:.8rem;width:26px;height:26px;border-radius:7px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;opacity:0;transition:opacity .3s;z-index:5}
+.tile:hover::after{opacity:1}
+
+/* Format badge */
+.fmt-badge{position:absolute;top:6%;left:5%;padding:.22em .55em;border-radius:4px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);font-size:.32rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);z-index:10;font-family:'Geologica',sans-serif}
+
+/* Download button */
+.dl-btn{position:absolute;bottom:.55rem;right:.55rem;width:30px;height:30px;border-radius:7px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s,transform .2s;z-index:20;cursor:pointer;color:#fff}
+.dl-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile-preview:hover .dl-btn{opacity:1}
+.dl-btn:hover{background:#FA2A52;border-color:#FA2A52;transform:scale(1.1)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:clamp(1rem,4vw,3rem);overflow-y:auto}
+.modal.open{display:flex}
+.modal-inner{max-width:900px;width:100%;margin:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.modal-title{font-family:'Geologica',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;margin-bottom:.3rem}
+.modal-title .num{color:#FA2A52;font-size:.65em;letter-spacing:.1em;display:block;margin-bottom:.25rem}
+.modal-desc{color:rgba(255,255,255,.5);font-size:.9rem;max-width:560px;line-height:1.6}
+.modal-close{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.modal-close:hover{background:#FA2A52;border-color:#FA2A52;transform:rotate(90deg)}
+.modal-frame-wrap{display:flex;justify-content:center;align-items:flex-start;background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;padding:2rem;box-shadow:0 40px 100px rgba(0,0,0,.8)}
+.modal-frame{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+
+/* Toast */
+.ff-toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,.95);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:.82rem;font-weight:600;padding:.65rem 1.2rem;border-radius:100px;backdrop-filter:blur(16px);z-index:9999;opacity:0;transition:all .35s;pointer-events:none;white-space:nowrap}
+.ff-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Page 1 footer link */
+.pg1-footer{text-align:center;padding:clamp(3rem,6vw,5rem) 1rem;border-top:1px solid rgba(255,255,255,.05)}
+.pg1-footer a{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;border-radius:14px;border:1px solid rgba(250,42,82,.3);background:rgba(250,42,82,.06);color:#FA2A52;font-family:'Geologica',sans-serif;font-weight:800;font-size:1rem;transition:all .3s}
+.pg1-footer a:hover{background:rgba(250,42,82,.12);border-color:#FA2A52;color:#fff;transform:translateY(-2px)}
+
+@media(max-width:768px){.page-nav{padding:.75rem 1rem}.pn-brand .sub{display:none}.grid{grid-template-columns:1fr}.modal-head{flex-direction:column}}
+@media(max-width:480px){.pn-links a:not(.back){display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="mkGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+   <stop offset="0%" stop-color="#FA2A52"/>
+   <stop offset="100%" stop-color="#F97316"/>
+  </linearGradient>
+ </defs>
+</svg>
+
+<nav class="page-nav">
+ <div class="pn-brand">
+  <div class="lg"><img src="./forkfox-logo.png" alt=""></div>
+  <span class="t">Fork<span class="fox">Fox</span></span>
+  <span class="sep">Â·</span>
+  <span class="sub">Collateral Gallery</span>
+ </div>
+ <div class="pn-links">
+  <a href="#social">Social</a>
+  <a href="#appstore">App Store</a>
+  <a href="#press">Press</a>
+  <a href="#pitch">Pitch</a>
+  <a href="#email">Email</a>
+  <a href="#misc">Misc</a>
+  <button class="dl-all-btn" id="dlAllBtn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download All 24</button>
+  <a href="index.html" class="back">â† Page 1</a>
+ </div>
+</nav>
+
+<section class="intro">
+ <span class="intro-eyebrow">24 Formats Â· Page 2</span>
+ <h1>Every <em>format</em> you'll ever need.</h1>
+ <p class="lede">24 finished collateral designs â€” social assets, app store screenshots, press kit cards, pitch deck slides, email headers, and more. Real ForkFox branding, real dimensions, ready to download.</p>
+</section>
+
+<!-- ===== SOCIAL (8) ===== -->
+<section class="sec" id="social">
+ <div class="sec-head">
+  <div class="sec-label">Social Media</div>
+  <h2>8 Social Assets</h2>
+  <p>Instagram, Twitter/X, LinkedIn, Facebook, Reels â€” at the correct aspect ratio for each platform.</p>
+ </div>
+ <div class="grid">
+
+  <!-- S01: Instagram 1:1 Score Reveal -->
+  <article class="tile" data-num="S01" data-title="Instagram Feed â€” Score Reveal" data-desc="1:1 square score reveal card. Dark bg with gradient ring, dish name and restaurant. Perfect for post-review shares.">
+   <div class="tile-preview" style="aspect-ratio:1/1">
+    <div style="position:absolute;inset:0;background:linear-gradient(145deg,#0f0f0f,#1a0508);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8%">
+     <!-- Score ring SVG -->
+     <div style="position:relative;width:42%;aspect-ratio:1;margin-bottom:5%">
+      <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)">
+       <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+       <circle cx="50" cy="50" r="42" fill="none" stroke="url(#mkGrad2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="230 264" />
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1.5rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1">9.2</span>
+       <span style="font-size:.3rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-top:2%">/ 10</span>
+      </div>
+     </div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.75rem;color:#fff;text-align:center;margin-bottom:2%">Roasted Cauliflower</div>
+     <div style="font-size:.35rem;color:rgba(255,255,255,.45);text-align:center;margin-bottom:5%">Zahav Â· Philadelphia</div>
+     <div style="display:flex;align-items:center;gap:.4rem;padding:.3em .8em;border-radius:100px;border:1px solid rgba(250,42,82,.35);background:rgba(250,42,82,.1)">
+      <img src="./forkfox-logo.png" style="width:.5rem;height:.5rem;opacity:.8" alt="">
+      <span style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.32rem;color:#FA2A52;letter-spacing:.06em">FORKFOX</span>
+     </div>
+    </div>
+    <div class="fmt-badge">INSTAGRAM FEED 1:1</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S01 Â· SOCIAL</div>
+    <div class="tile-title">Instagram Feed â€” Score Reveal</div>
+    <p class="tile-desc">Square score card with gradient ring. Shareable post-review format.</p>
+   </div>
+  </article>
+
+  <!-- S02: Instagram 1:1 Weekly Top 5 -->
+  <article class="tile" data-num="S02" data-title="Instagram Feed â€” Weekly Top 5" data-desc="Dark ranked list card. Red-orange gradient rank numbers, monospaced scores on the right.">
+   <div class="tile-preview" style="aspect-ratio:1/1">
+    <div style="position:absolute;inset:0;background:#0a0a0a;padding:7%">
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.12em;margin-bottom:4%">This Week in Philadelphia</div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.9rem;color:#fff;margin-bottom:5%;line-height:1.1">Top 5<br><span style="background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">Dishes</span></div>
+     <div style="display:flex;flex-direction:column;gap:2.5%">
+      ${[['9.4','Lamb Chops','Barbuzzo'],['9.2','Roasted Cauliflower','Zahav'],['9.0','Carbonara','Le VirtÃ¹'],['8.9','Duck Confit','Bibou'],['8.7','Uni Pasta','Vernick Fish']].map(([sc,dish,rest],i)=>`
+      <div style="display:flex;align-items:center;gap:3%;padding:2.5% 3%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:5px">
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;width:1.2rem;flex-shrink:0">${i+1}</span>
+       <div style="flex:1;min-width:0">
+        <div style="font-size:.38rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${dish}</div>
+        <div style="font-size:.3rem;color:rgba(255,255,255,.35)">${rest}</div>
+       </div>
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.42rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;flex-shrink:0">${sc}</span>
+      </div>`).join('')}
+     </div>
+     <div style="margin-top:4%;display:flex;align-items:center;gap:.3rem">
+      <img src="./forkfox-logo.png" style="width:.5rem;height:.5rem;opacity:.6" alt="">
+      <span style="font-size:.28rem;color:rgba(255,255,255,.3);font-family:'Geologica',sans-serif;font-weight:700">forkfox.ai</span>
+     </div>
+    </div>
+    <div class="fmt-badge">INSTAGRAM FEED 1:1</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S02 Â· SOCIAL</div>
+    <div class="tile-title">Instagram Feed â€” Weekly Top 5</div>
+    <p class="tile-desc">Ranked list card with gradient numbers. Weekly digest format.</p>
+   </div>
+  </article>
+
+  <!-- S03: Instagram Story 9:16 -->
+  <article class="tile" data-num="S03" data-title="Instagram Story â€” Dish of the Day" data-desc="9:16 vertical format. Full-bleed gradient background, big dish feature, Swipe Up CTA.">
+   <div class="tile-preview" style="aspect-ratio:9/16">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a0508 0%,#0a0a0a 40%,#120305 100%);display:flex;flex-direction:column;padding:8% 7%">
+     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8%">
+      <div style="display:flex;align-items:center;gap:.3rem">
+       <img src="./forkfox-logo.png" style="width:.7rem;height:.7rem;opacity:.9" alt="">
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.38rem;color:#fff">Fork<span style="color:#F97316">Fox</span></span>
+      </div>
+      <span style="font-size:.28rem;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);padding:.2em .5em;border-radius:4px">TODAY</span>
+     </div>
+     <div style="font-size:.35rem;color:#FA2A52;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3%">Dish of the Day</div>
+     <!-- Dish card -->
+     <div style="flex:1;background:linear-gradient(135deg,#2a0810,#1a0a10);border-radius:10px;border:1px solid rgba(250,42,82,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8%;position:relative;overflow:hidden;margin-bottom:6%">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(250,42,82,.18),transparent 65%)"></div>
+      <div style="position:relative;width:50%;aspect-ratio:1;margin-bottom:5%">
+       <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#mkGrad2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="242 264"/>
+       </svg>
+       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1.3rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1">9.4</span>
+       </div>
+      </div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.65rem;color:#fff;text-align:center;margin-bottom:2%">Lamb Chops</div>
+      <div style="font-size:.32rem;color:rgba(255,255,255,.45);text-align:center">Barbuzzo Â· Philadelphia</div>
+     </div>
+     <div style="text-align:center">
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff;margin-bottom:2%">Score this dish yourself â†’</div>
+      <div style="font-size:.3rem;color:rgba(255,255,255,.35)">Swipe up Â· forkfox.ai</div>
+     </div>
+    </div>
+    <div class="fmt-badge">INSTAGRAM STORY 9:16</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S03 Â· SOCIAL</div>
+    <div class="tile-title">Instagram Story â€” Dish of the Day</div>
+    <p class="tile-desc">Vertical story format with score ring and swipe-up CTA.</p>
+   </div>
+  </article>
+
+  <!-- S04: Twitter/X Card -->
+  <article class="tile" data-num="S04" data-title="Twitter/X Card â€” Before & After" data-desc="1.91:1 Twitter card. You ordered the pasta (6.1). You should have ordered the lamb chops (9.4).">
+   <div class="tile-preview" style="aspect-ratio:191/100">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;align-items:center;padding:5% 6%">
+     <!-- Left: bad order -->
+     <div style="flex:1;padding-right:3%;border-right:1px solid rgba(255,255,255,.08)">
+      <div style="font-size:.28rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3%">You ordered</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.7rem;color:rgba(255,255,255,.65);margin-bottom:2%">The Pasta</div>
+      <div style="font-size:.28rem;color:rgba(255,255,255,.35);margin-bottom:4%">Osteria Â· Philadelphia</div>
+      <div style="display:inline-flex;align-items:center;gap:.25rem;padding:.25em .55em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px">
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:rgba(255,255,255,.5)">6.1</span>
+       <span style="font-size:.26rem;color:rgba(255,255,255,.3)">/10</span>
+      </div>
+     </div>
+     <!-- Arrow -->
+     <div style="padding:0 3%;color:rgba(255,255,255,.2);font-size:.7rem;flex-shrink:0">â†’</div>
+     <!-- Right: should have ordered -->
+     <div style="flex:1;padding-left:2%">
+      <div style="font-size:.28rem;color:#FA2A52;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3%;font-weight:700">Should've ordered</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.7rem;color:#fff;margin-bottom:2%">Lamb Chops</div>
+      <div style="font-size:.28rem;color:rgba(255,255,255,.35);margin-bottom:4%">Osteria Â· Philadelphia</div>
+      <div style="display:inline-flex;align-items:center;gap:.25rem;padding:.25em .55em;background:linear-gradient(135deg,#FA2A52,#F97316);border-radius:5px">
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff">9.4</span>
+       <span style="font-size:.26rem;color:rgba(255,255,255,.8)">/10</span>
+      </div>
+     </div>
+    </div>
+    <!-- Bottom bar -->
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:2.5% 6%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06)">
+     <div style="display:flex;align-items:center;gap:.3rem">
+      <img src="./forkfox-logo.png" style="width:.45rem;height:.45rem;opacity:.7" alt="">
+      <span style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.28rem;color:rgba(255,255,255,.6)">ForkFox â€” AI Dish Scoring</span>
+     </div>
+     <span style="font-size:.26rem;color:rgba(255,255,255,.35)">forkfox.ai</span>
+    </div>
+    <div class="fmt-badge">TWITTER/X CARD</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S04 Â· SOCIAL</div>
+    <div class="tile-title">Twitter/X Card â€” Before &amp; After</div>
+    <p class="tile-desc">Side-by-side comparison. The order you made vs. the order you should have made.</p>
+   </div>
+  </article>
+
+  <!-- S05: LinkedIn Banner -->
+  <article class="tile" data-num="S05" data-title="LinkedIn Banner â€” Beta Launch" data-desc="1584:396 LinkedIn profile banner. Wide gradient with product tagline.">
+   <div class="tile-preview" style="aspect-ratio:1584/396">
+    <div style="position:absolute;inset:0;background:linear-gradient(120deg,#0f0f0f 0%,#1a0508 40%,#120010 100%);display:flex;align-items:center;padding:5% 6%;overflow:hidden">
+     <div style="position:absolute;right:0;top:0;bottom:0;width:45%;background:radial-gradient(ellipse at 80% 50%,rgba(250,42,82,.2),transparent 65%)"></div>
+     <div style="flex:1">
+      <div style="font-size:.32rem;color:#FA2A52;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:3%">Launching Now</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.85rem;color:#fff;line-height:1.1;margin-bottom:3%">AI dish scoring is here.<br><span style="color:rgba(255,255,255,.5)">ForkFox beta is live.</span></div>
+      <div style="font-size:.32rem;color:rgba(255,255,255,.4)">The first app to score dishes, not restaurants. Patent pending.</div>
+     </div>
+     <div style="flex-shrink:0;display:flex;align-items:center;gap:.4rem;padding:.4em 1em;background:rgba(250,42,82,.12);border:1px solid rgba(250,42,82,.3);border-radius:6px">
+      <img src="./forkfox-logo.png" style="width:.6rem;height:.6rem;opacity:.9" alt="">
+      <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.38rem;color:#FA2A52">Fork<span style="color:#F97316">Fox</span></span>
+     </div>
+    </div>
+    <div class="fmt-badge">LINKEDIN BANNER 1584:396</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S05 Â· SOCIAL</div>
+    <div class="tile-title">LinkedIn Banner â€” Beta Launch</div>
+    <p class="tile-desc">Wide profile banner. Gradient dark with launch announcement copy.</p>
+   </div>
+  </article>
+
+  <!-- S06: Instagram Carousel Teaser -->
+  <article class="tile" data-num="S06" data-title="Instagram Carousel â€” Slide 1 of 5" data-desc="Teaser card for a 5-slide carousel. Dark gradient with swipe prompt.">
+   <div class="tile-preview" style="aspect-ratio:1/1">
+    <div style="position:absolute;inset:0;background:linear-gradient(145deg,#0a0a0a,#1a0508);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7%">
+     <div style="font-size:.3rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.12em;margin-bottom:4%">Slide 1 of 5</div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.9rem;color:#fff;text-align:center;line-height:1.1;margin-bottom:4%">5 dishes that<br><span style="background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">changed everything</span></div>
+     <div style="font-size:.35rem;color:rgba(255,255,255,.4);text-align:center;max-width:75%;margin-bottom:6%;line-height:1.5">We scored 2,400 dishes this month. These 5 changed how we think about menus.</div>
+     <div style="display:flex;align-items:center;gap:.4rem;font-size:.32rem;color:rgba(255,255,255,.5)">
+      <span>Swipe to see them</span>
+      <span>â†’</span>
+     </div>
+     <!-- Dots -->
+     <div style="position:absolute;bottom:7%;display:flex;gap:2.5%">
+      <span style="width:.35rem;height:.35rem;border-radius:50%;background:#FA2A52"></span>
+      <span style="width:.35rem;height:.35rem;border-radius:50%;background:rgba(255,255,255,.2)"></span>
+      <span style="width:.35rem;height:.35rem;border-radius:50%;background:rgba(255,255,255,.2)"></span>
+      <span style="width:.35rem;height:.35rem;border-radius:50%;background:rgba(255,255,255,.2)"></span>
+      <span style="width:.35rem;height:.35rem;border-radius:50%;background:rgba(255,255,255,.2)"></span>
+     </div>
+    </div>
+    <div class="fmt-badge">INSTAGRAM CAROUSEL</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S06 Â· SOCIAL</div>
+    <div class="tile-title">Instagram Carousel â€” Slide 1 of 5</div>
+    <p class="tile-desc">Teaser opener for a multi-slide carousel series.</p>
+   </div>
+  </article>
+
+  <!-- S07: Facebook Event Banner -->
+  <article class="tile" data-num="S07" data-title="Facebook Event Banner â€” Launch Night" data-desc="1200:628 Facebook event cover. ForkFox launch party in Philly.">
+   <div class="tile-preview" style="aspect-ratio:1200/628">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a0508 50%,#200a15 100%);overflow:hidden">
+     <div style="position:absolute;left:-5%;top:-10%;width:50%;height:120%;background:radial-gradient(ellipse,rgba(250,42,82,.15),transparent 65%)"></div>
+     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5%">
+      <div style="font-size:.32rem;color:#FA2A52;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:3%">You're Invited</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;text-align:center;line-height:1.05;margin-bottom:3%">ForkFox<br><span style="color:#F97316">Launch Night</span></div>
+      <div style="font-size:.35rem;color:rgba(255,255,255,.55);text-align:center;margin-bottom:5%">Philadelphia Â· Old City Â· Friday June 6</div>
+      <div style="display:flex;gap:3%;font-size:.3rem;color:rgba(255,255,255,.35)">
+       <span>ðŸ½ Live dish scoring demos</span>
+       <span>Â·</span>
+       <span>ðŸ· Open bar 7â€“10pm</span>
+       <span>Â·</span>
+       <span>Free + RSVP required</span>
+      </div>
+     </div>
+    </div>
+    <div class="fmt-badge">FACEBOOK EVENT 1200:628</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S07 Â· SOCIAL</div>
+    <div class="tile-title">Facebook Event â€” Launch Night</div>
+    <p class="tile-desc">Event cover for ForkFox launch party. RSVP-gated Philly event.</p>
+   </div>
+  </article>
+
+  <!-- S08: Reels/TikTok -->
+  <article class="tile" data-num="S08" data-title="Reels/TikTok â€” Score Drop" data-desc="9:16 vertical. Bold trending aesthetic. 'This dish got a 9.4' hook format.">
+   <div class="tile-preview" style="aspect-ratio:9/16">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;flex-direction:column;justify-content:flex-end;padding:6% 7% 8%">
+     <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,10,10,.95) 100%)"></div>
+     <div style="position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(180deg,#2a0810,#1a0508);display:flex;align-items:center;justify-content:center">
+      <div style="text-align:center">
+       <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:2.2rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1">9.4</div>
+       <div style="font-size:.35rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em">/10</div>
+      </div>
+     </div>
+     <div style="position:relative;z-index:1">
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.85rem;color:#fff;margin-bottom:2%;line-height:1.1">This dish just<br>got a <span style="background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">9.4</span></div>
+      <div style="font-size:.35rem;color:rgba(255,255,255,.55);margin-bottom:4%">Lamb Chops Â· Barbuzzo Â· Philadelphia</div>
+      <div style="display:flex;align-items:center;gap:.4rem">
+       <img src="./forkfox-logo.png" style="width:.55rem;height:.55rem;opacity:.8" alt="">
+       <span style="font-size:.3rem;color:rgba(255,255,255,.5);font-family:'Geologica',sans-serif;font-weight:700">@forkfox Â· Score your next meal</span>
+      </div>
+     </div>
+    </div>
+    <div class="fmt-badge">REELS / TIKTOK 9:16</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">S08 Â· SOCIAL</div>
+    <div class="tile-title">Reels/TikTok â€” Score Drop</div>
+    <p class="tile-desc">Vertical hook format. Big score reveal. Bold trending aesthetic.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- ===== APP STORE (3) ===== -->
+<section class="sec" id="appstore">
+ <div class="sec-head">
+  <div class="sec-label">App Store</div>
+  <h2>3 App Store Assets</h2>
+  <p>iPhone screenshots and Play Store feature graphic.</p>
+ </div>
+ <div class="grid">
+
+  <!-- AS01: iPhone Screenshot 1 â€” Home Feed -->
+  <article class="tile" data-num="AS01" data-title="iPhone Screenshot 1 â€” Home Feed" data-desc="App Store screenshot showing the dish list feed with scores. Portrait 9:19.5 ratio.">
+   <div class="tile-preview" style="aspect-ratio:9/19.5">
+    <div style="position:absolute;inset:0;background:#0f0f0f;display:flex;flex-direction:column;overflow:hidden">
+     <!-- Status bar -->
+     <div style="background:#0a0a0a;padding:4% 6% 2%;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+      <span style="font-size:.3rem;color:#fff;font-weight:600">9:41</span>
+      <div style="width:25%;height:1.2%;background:#000;border-radius:100px"></div>
+      <div style="display:flex;gap:1%;align-items:center">
+       <span style="font-size:.3rem;color:#fff">â—â—â—</span>
+      </div>
+     </div>
+     <!-- Nav -->
+     <div style="padding:2% 5%;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0">
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff">Near Me <span style="color:#FA2A52">Â·</span> <span style="color:rgba(255,255,255,.4);font-size:.42rem">Philadelphia</span></div>
+     </div>
+     <!-- Dish list -->
+     <div style="flex:1;overflow:hidden;padding:3% 4%;display:flex;flex-direction:column;gap:2%">
+      ${[['Lamb Chops','Barbuzzo','9.4'],['Roasted Cauliflower','Zahav','9.2'],['Carbonara','Le VirtÃ¹','9.0'],['Duck Confit','Bibou','8.9'],['Uni Pasta','Vernick Fish','8.7'],['Short Rib','Vetri Cucina','8.6']].map(([dish,rest,sc])=>`
+      <div style="display:flex;align-items:center;gap:3%;padding:2.5% 3%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:6px;flex-shrink:0">
+       <div style="width:8%;aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg,#2a0810,#1a0508);flex-shrink:0"></div>
+       <div style="flex:1;min-width:0">
+        <div style="font-size:.35rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${dish}</div>
+        <div style="font-size:.27rem;color:rgba(255,255,255,.35)">${rest}</div>
+       </div>
+       <div style="padding:.18em .45em;background:linear-gradient(135deg,#FA2A52,#F97316);border-radius:4px;flex-shrink:0">
+        <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.38rem;color:#fff">${sc}</span>
+       </div>
+      </div>`).join('')}
+     </div>
+    </div>
+    <div class="fmt-badge">IPHONE SCREENSHOT</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">AS01 Â· APP STORE</div>
+    <div class="tile-title">iPhone Screenshot 1 â€” Home Feed</div>
+    <p class="tile-desc">Dish list view with scores, restaurant names, and gradient score pills.</p>
+   </div>
+  </article>
+
+  <!-- AS02: iPhone Screenshot 2 â€” Score Breakdown -->
+  <article class="tile" data-num="AS02" data-title="iPhone Screenshot 2 â€” Score Breakdown" data-desc="Single dish detail view with category scores broken down.">
+   <div class="tile-preview" style="aspect-ratio:9/19.5">
+    <div style="position:absolute;inset:0;background:#0f0f0f;display:flex;flex-direction:column;overflow:hidden">
+     <!-- Status bar -->
+     <div style="background:#0a0a0a;padding:4% 6% 2%;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+      <span style="font-size:.3rem;color:#fff;font-weight:600">9:41</span>
+      <div style="width:25%;height:1.2%;background:#000;border-radius:100px"></div>
+      <span style="font-size:.3rem;color:#fff">â—â—â—</span>
+     </div>
+     <!-- Back nav -->
+     <div style="padding:2% 5%;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0;display:flex;align-items:center;gap:2%">
+      <span style="font-size:.32rem;color:#FA2A52">â† </span>
+      <span style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.45rem;color:#fff">Lamb Chops</span>
+     </div>
+     <!-- Score hero -->
+     <div style="padding:5% 6% 3%;display:flex;align-items:center;gap:4%;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0">
+      <div style="position:relative;width:20%;aspect-ratio:1">
+       <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#mkGrad2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="242 264"/>
+       </svg>
+       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.6rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">9.4</span>
+       </div>
+      </div>
+      <div>
+       <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff;margin-bottom:1%">Lamb Chops</div>
+       <div style="font-size:.28rem;color:rgba(255,255,255,.4)">Barbuzzo Â· Philadelphia</div>
+      </div>
+     </div>
+     <!-- Score breakdown -->
+     <div style="flex:1;padding:3% 5%;display:flex;flex-direction:column;gap:2.5%;overflow:hidden">
+      <div style="font-size:.3rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1%">Score Breakdown</div>
+      ${[['Flavor','9.8',95],['Presentation','9.1',87],['Value','8.9',85],['Consistency','9.4',90],['Uniqueness','9.2',88]].map(([cat,sc,pct])=>`
+      <div style="flex-shrink:0">
+       <div style="display:flex;justify-content:space-between;margin-bottom:1%">
+        <span style="font-size:.3rem;color:rgba(255,255,255,.6)">${cat}</span>
+        <span style="font-size:.3rem;font-weight:700;color:#fff">${sc}</span>
+       </div>
+       <div style="height:.25rem;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#FA2A52,#F97316);border-radius:100px"></div>
+       </div>
+      </div>`).join('')}
+     </div>
+    </div>
+    <div class="fmt-badge">IPHONE SCREENSHOT</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">AS02 Â· APP STORE</div>
+    <div class="tile-title">iPhone Screenshot 2 â€” Score Breakdown</div>
+    <p class="tile-desc">Dish detail with category score bars. Flavor, presentation, value, consistency, uniqueness.</p>
+   </div>
+  </article>
+
+  <!-- AS03: Feature Graphic 16:9 -->
+  <article class="tile" data-num="AS03" data-title="Play Store Feature Graphic â€” 16:9" data-desc="Google Play Store wide banner. Bold brand statement with phone mockup composition.">
+   <div class="tile-preview" style="aspect-ratio:16/9">
+    <div style="position:absolute;inset:0;background:linear-gradient(120deg,#0a0a0a 0%,#1a0508 45%,#0d0014 100%);display:flex;align-items:center;padding:6%;overflow:hidden">
+     <div style="position:absolute;right:-5%;top:-20%;width:50%;height:140%;background:radial-gradient(ellipse at 70% 50%,rgba(249,115,22,.15),transparent 60%)"></div>
+     <div style="flex:1;z-index:1">
+      <div style="font-size:.3rem;color:#FA2A52;font-weight:800;text-transform:uppercase;letter-spacing:.14em;margin-bottom:4%">Now on Android</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;line-height:1.05;margin-bottom:4%">Score every dish.<br><span style="color:#F97316">Beat the menu.</span></div>
+      <div style="font-size:.34rem;color:rgba(255,255,255,.45);max-width:65%;line-height:1.5;margin-bottom:5%">AI-powered dish scoring for every restaurant in your city. Patent pending.</div>
+      <div style="display:inline-flex;align-items:center;gap:.4rem;padding:.4em 1em;background:#FA2A52;border-radius:6px">
+       <span style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.38rem;color:#fff">Get it on Google Play</span>
+      </div>
+     </div>
+     <div style="flex-shrink:0;width:22%;z-index:1">
+      <div style="background:#000;border-radius:10%/5%;box-shadow:0 10px 40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);overflow:hidden;aspect-ratio:9/19;position:relative">
+       <div style="position:absolute;top:3%;left:50%;transform:translateX(-50%);width:30%;height:2%;background:#000;border-radius:100px;z-index:2"></div>
+       <div style="position:absolute;inset:5% 2% 2%;border-radius:7%/4%;background:linear-gradient(180deg,#1a0508,#0a0a0a);overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">9.4</div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="fmt-badge">PLAY STORE FEATURE GRAPHIC</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">AS03 Â· APP STORE</div>
+    <div class="tile-title">Play Store Feature Graphic</div>
+    <p class="tile-desc">Wide 16:9 banner for Google Play Store listing header.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- ===== PRESS (4) ===== -->
+<section class="sec" id="press">
+ <div class="sec-head">
+  <div class="sec-label">Press Kit</div>
+  <h2>4 Press Kit Cards</h2>
+  <p>Media kit assets for press outreach, Product Hunt, and media relations.</p>
+ </div>
+ <div class="grid">
+
+  <!-- PR01: Press Kit Cover -->
+  <article class="tile" data-num="PR01" data-title="Press Kit Cover â€” Media Kit 2026" data-desc="Elegant dark press kit cover card. ForkFox logo centered with 'Media Kit 2026' treatment.">
+   <div class="tile-preview" style="aspect-ratio:8/5">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8%;text-align:center">
+     <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(250,42,82,.12),transparent 65%)"></div>
+     <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center">
+      <div style="width:14%;aspect-ratio:1;border-radius:18%;background:#FA2A52;display:flex;align-items:center;justify-content:center;margin-bottom:4%;box-shadow:0 8px 30px rgba(250,42,82,.4)">
+       <img src="./forkfox-logo.png" style="width:70%;height:70%" alt="">
+      </div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;letter-spacing:-.02em;margin-bottom:2%">Fork<span style="color:#F97316">Fox</span></div>
+      <div style="width:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);margin-bottom:3%"></div>
+      <div style="font-size:.38rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.18em;font-weight:600;margin-bottom:1%">Media Kit</div>
+      <div style="font-size:.32rem;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.12em">2026</div>
+     </div>
+     <div style="position:absolute;bottom:5%;left:0;right:0;display:flex;justify-content:center">
+      <span style="font-size:.28rem;color:rgba(255,255,255,.2)">press@forkfox.ai Â· forkfox.ai</span>
+     </div>
+    </div>
+    <div class="fmt-badge">PRESS KIT COVER</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PR01 Â· PRESS</div>
+    <div class="tile-title">Press Kit Cover â€” Media Kit 2026</div>
+    <p class="tile-desc">Elegant dark cover card for journalist and media kit packages.</p>
+   </div>
+  </article>
+
+  <!-- PR02: By The Numbers -->
+  <article class="tile" data-num="PR02" data-title="Press Kit â€” By The Numbers" data-desc="Stats card showing key metrics. 3.6K dishes, 92 restaurants, 9.4 top score.">
+   <div class="tile-preview" style="aspect-ratio:8/5">
+    <div style="position:absolute;inset:0;background:#0a0a0a;padding:6%">
+     <div style="font-size:.32rem;color:#FA2A52;font-weight:800;text-transform:uppercase;letter-spacing:.14em;margin-bottom:3%">By The Numbers</div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.75rem;color:#fff;margin-bottom:5%">ForkFox at a Glance</div>
+     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3%">
+      ${[['3.6K','Dishes Scored'],['92','Restaurants'],['9.4','Top Score'],['2','Cities Live'],['#1','Category Rank'],['4.8â˜…','App Rating']].map(([val,lbl])=>`
+      <div style="padding:5% 4%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:7px">
+       <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.75rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin-bottom:2%">${val}</div>
+       <div style="font-size:.28rem;color:rgba(255,255,255,.4)">${lbl}</div>
+      </div>`).join('')}
+     </div>
+    </div>
+    <div class="fmt-badge">STATS CARD</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PR02 Â· PRESS</div>
+    <div class="tile-title">Press Kit â€” By The Numbers</div>
+    <p class="tile-desc">Key metrics card. Real data, clean grid layout.</p>
+   </div>
+  </article>
+
+  <!-- PR03: Founder Quote -->
+  <article class="tile" data-num="PR03" data-title="Founder Quote Card" data-desc="Pull quote card. 'We built the dish-level equivalent of Rotten Tomatoes.' Dark editorial style.">
+   <div class="tile-preview" style="aspect-ratio:8/5">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a,#130508);display:flex;flex-direction:column;justify-content:center;padding:7%">
+     <div style="font-size:2rem;color:rgba(250,42,82,.3);font-family:'Geologica',sans-serif;font-weight:900;line-height:.8;margin-bottom:3%">"</div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.65rem;color:#fff;line-height:1.35;margin-bottom:5%">We built the dish-level<br>equivalent of<br><span style="background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">Rotten Tomatoes.</span></div>
+     <div style="display:flex;align-items:center;gap:3%">
+      <div style="width:5%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#FA2A52,#F97316);display:flex;align-items:center;justify-content:center;font-size:.3rem;color:#fff;font-weight:900">A</div>
+      <div>
+       <div style="font-size:.3rem;font-weight:700;color:#fff">Ali Mabsoute</div>
+       <div style="font-size:.26rem;color:rgba(255,255,255,.4)">Co-Founder &amp; CEO Â· ForkFox</div>
+      </div>
+     </div>
+    </div>
+    <div class="fmt-badge">FOUNDER QUOTE</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PR03 Â· PRESS</div>
+    <div class="tile-title">Founder Quote Card</div>
+    <p class="tile-desc">Editorial pull quote for media pitches and press kits.</p>
+   </div>
+  </article>
+
+  <!-- PR04: Product Hunt Card -->
+  <article class="tile" data-num="PR04" data-title="Product Hunt Launch Card" data-desc="PH launch aesthetic. Upvote button, tagline, hunter name.">
+   <div class="tile-preview" style="aspect-ratio:8/5">
+    <div style="position:absolute;inset:0;background:#fff;display:flex;align-items:center;padding:6%;gap:5%">
+     <!-- Logo -->
+     <div style="flex-shrink:0;width:14%;aspect-ratio:1;border-radius:16%;background:#FA2A52;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(250,42,82,.3)">
+      <img src="./forkfox-logo.png" style="width:65%;height:65%" alt="">
+     </div>
+     <!-- Info -->
+     <div style="flex:1;min-width:0">
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.7rem;color:#1a1a1a;margin-bottom:1.5%">ForkFox</div>
+      <div style="font-size:.33rem;color:#555;margin-bottom:3%">AI dish scoring for every restaurant menu. Patent pending.</div>
+      <div style="display:flex;gap:2%;flex-wrap:wrap">
+       <span style="padding:.2em .5em;background:#f5f5f5;border-radius:4px;font-size:.26rem;color:#888;font-weight:600">AI</span>
+       <span style="padding:.2em .5em;background:#f5f5f5;border-radius:4px;font-size:.26rem;color:#888;font-weight:600">Food Tech</span>
+       <span style="padding:.2em .5em;background:#f5f5f5;border-radius:4px;font-size:.26rem;color:#888;font-weight:600">Mobile</span>
+      </div>
+     </div>
+     <!-- Upvote -->
+     <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2%;padding:2.5% 3.5%;background:#ff6154;border-radius:8px;cursor:pointer;box-shadow:0 4px 16px rgba(255,97,84,.3)">
+      <span style="font-size:.5rem;color:#fff">â–²</span>
+      <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.38rem;color:#fff">847</span>
+     </div>
+    </div>
+    <div class="fmt-badge" style="background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.1);color:#555">PRODUCT HUNT CARD</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PR04 Â· PRESS</div>
+    <div class="tile-title">Product Hunt Launch Card</div>
+    <p class="tile-desc">PH aesthetic with upvote button. 847 upvotes, AI + Food Tech tags.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- ===== PITCH (4) ===== -->
+<section class="sec" id="pitch">
+ <div class="sec-head">
+  <div class="sec-label">Pitch Deck</div>
+  <h2>4 Deck Slides</h2>
+  <p>Cover, market size, traction, and competitive positioning slides at 16:9.</p>
+ </div>
+ <div class="grid">
+
+  <!-- PI01: Deck Cover -->
+  <article class="tile" data-num="PI01" data-title="Pitch Deck â€” Cover Slide" data-desc="Title slide with gradient, tagline, and patent pending callout. 16:9.">
+   <div class="tile-preview" style="aspect-ratio:16/9">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a0508 50%,#0a0010 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;text-align:center">
+     <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(250,42,82,.15),transparent 60%)"></div>
+     <div style="position:relative;z-index:1">
+      <div style="display:flex;align-items:center;gap:.4rem;justify-content:center;margin-bottom:4%">
+       <div style="width:5%;aspect-ratio:1;border-radius:20%;background:#FA2A52;display:flex;align-items:center;justify-content:center"><img src="./forkfox-logo.png" style="width:70%" alt=""></div>
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.7rem;color:#fff">Fork<span style="color:#F97316">Fox</span></span>
+      </div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:1.2rem;color:#fff;margin-bottom:3%;line-height:1.05">The AI that scores<br><span style="background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">every dish on the menu.</span></div>
+      <div style="font-size:.32rem;color:rgba(255,255,255,.4);margin-bottom:5%">Seed Round Â· Confidential Â· Patent Pending</div>
+      <div style="display:flex;gap:2%;justify-content:center;font-size:.28rem;color:rgba(255,255,255,.3)">
+       <span>philadelphia, PA</span><span>Â·</span><span>2024</span><span>Â·</span><span>Series: Seed</span>
+      </div>
+     </div>
+    </div>
+    <div class="fmt-badge">PITCH DECK Â· COVER</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PI01 Â· PITCH</div>
+    <div class="tile-title">Pitch Deck â€” Cover Slide</div>
+    <p class="tile-desc">Title slide with gradient dark bg, tagline, patent pending note.</p>
+   </div>
+  </article>
+
+  <!-- PI02: Market Size -->
+  <article class="tile" data-num="PI02" data-title="Pitch Deck â€” Market Size" data-desc="TAM $2.1B Â· SAM $420M Â· SOM $42M with nested rings layout.">
+   <div class="tile-preview" style="aspect-ratio:16/9">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;align-items:center;padding:5% 6%">
+     <div style="flex:1;padding-right:4%">
+      <div style="font-size:.28rem;color:#FA2A52;font-weight:800;text-transform:uppercase;letter-spacing:.14em;margin-bottom:2%">Market Opportunity</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.7rem;color:#fff;margin-bottom:4%">A $2.1B opportunity</div>
+      <div style="display:flex;flex-direction:column;gap:2.5%">
+       ${[['TAM','$2.1B','Total US restaurant review market'],['SAM','$420M','AI-powered dining intelligence'],['SOM','$42M','Tri-state 3-year capture']].map(([label,val,desc],i)=>`
+       <div style="display:flex;align-items:center;gap:3%;padding:2% 3%;background:rgba(255,255,255,.03);border-left:2px solid ${i===0?'#FA2A52':i===1?'rgba(250,42,82,.5)':'rgba(250,42,82,.25)'};border-radius:0 5px 5px 0">
+        <span style="font-size:.28rem;font-weight:800;color:rgba(255,255,255,.4);width:2rem">${label}</span>
+        <div style="flex:1">
+         <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.5rem;color:#fff">${val}</div>
+         <div style="font-size:.26rem;color:rgba(255,255,255,.3)">${desc}</div>
+        </div>
+       </div>`).join('')}
+      </div>
+     </div>
+     <!-- Concentric rings visual -->
+     <div style="flex-shrink:0;width:35%;aspect-ratio:1;position:relative">
+      <svg viewBox="0 0 100 100" style="width:100%;height:100%">
+       <circle cx="50" cy="50" r="47" fill="rgba(250,42,82,.06)" stroke="rgba(250,42,82,.2)" stroke-width=".8"/>
+       <circle cx="50" cy="50" r="34" fill="rgba(250,42,82,.08)" stroke="rgba(250,42,82,.35)" stroke-width=".8"/>
+       <circle cx="50" cy="50" r="20" fill="rgba(250,42,82,.14)" stroke="#FA2A52" stroke-width=".8"/>
+       <text x="50" y="53" text-anchor="middle" font-size="6" fill="#FA2A52" font-weight="900" font-family="Geologica">SOM</text>
+      </svg>
+     </div>
+    </div>
+    <div class="fmt-badge">PITCH DECK Â· MARKET</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PI02 Â· PITCH</div>
+    <div class="tile-title">Pitch Deck â€” Market Size</div>
+    <p class="tile-desc">TAM/SAM/SOM breakdown with concentric rings visualization.</p>
+   </div>
+  </article>
+
+  <!-- PI03: Traction -->
+  <article class="tile" data-num="PI03" data-title="Pitch Deck â€” Traction" data-desc="Growth dashboard slide with 3 milestone callouts and a bar chart.">
+   <div class="tile-preview" style="aspect-ratio:16/9">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;flex-direction:column;padding:5% 6%">
+     <div style="font-size:.28rem;color:#FA2A52;font-weight:800;text-transform:uppercase;letter-spacing:.14em;margin-bottom:1.5%">Traction</div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.6rem;color:#fff;margin-bottom:3%">Growing fast in two cities</div>
+     <!-- Stats row -->
+     <div style="display:flex;gap:2%;margin-bottom:3%">
+      ${[['3.6K','Dishes Scored'],['92','Restaurants'],['4.8â˜…','App Store']].map(([v,l])=>`
+      <div style="flex:1;padding:2.5% 3%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px">
+       <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.6rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">${v}</div>
+       <div style="font-size:.25rem;color:rgba(255,255,255,.35)">${l}</div>
+      </div>`).join('')}
+     </div>
+     <!-- Bar chart -->
+     <div style="flex:1;display:flex;align-items:flex-end;gap:1.5%;padding-bottom:1%">
+      ${[20,35,28,45,38,55,42,62,58,75,68,90].map((h,i)=>`
+      <div style="flex:1;height:${h}%;background:${i>=10?'linear-gradient(180deg,#FA2A52,#F97316)':'rgba(250,42,82,'+(0.15+i*0.05)+')'};border-radius:3px 3px 0 0"></div>`).join('')}
+     </div>
+     <div style="display:flex;justify-content:space-between;margin-top:1%">
+      <span style="font-size:.25rem;color:rgba(255,255,255,.2)">Jun 2025</span>
+      <span style="font-size:.25rem;color:rgba(255,255,255,.2)">May 2026</span>
+     </div>
+    </div>
+    <div class="fmt-badge">PITCH DECK Â· TRACTION</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PI03 Â· PITCH</div>
+    <div class="tile-title">Pitch Deck â€” Traction</div>
+    <p class="tile-desc">Growth chart + 3 KPI callouts. Dark dashboard aesthetic.</p>
+   </div>
+  </article>
+
+  <!-- PI04: Competitive Map -->
+  <article class="tile" data-num="PI04" data-title="Pitch Deck â€” Competitive Landscape" data-desc="2x2 quadrant map. ForkFox top-right, Yelp/Google/TripAdvisor elsewhere.">
+   <div class="tile-preview" style="aspect-ratio:16/9">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;flex-direction:column;padding:4% 5%">
+     <div style="font-size:.28rem;color:#FA2A52;font-weight:800;text-transform:uppercase;letter-spacing:.14em;margin-bottom:1%">Competitive Landscape</div>
+     <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff;margin-bottom:2%">ForkFox owns the empty quadrant</div>
+     <div style="flex:1;position:relative">
+      <!-- Axes -->
+      <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.08)"></div>
+      <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,.08)"></div>
+      <!-- Axis labels -->
+      <div style="position:absolute;top:1%;left:52%;font-size:.24rem;color:rgba(255,255,255,.3)">Dish-Level</div>
+      <div style="position:absolute;top:1%;right:2%;font-size:.24rem;color:rgba(255,255,255,.2)">AI-Powered â†’</div>
+      <div style="position:absolute;bottom:2%;left:2%;font-size:.24rem;color:rgba(255,255,255,.2)">â† Manual</div>
+      <!-- ForkFox â€” top right -->
+      <div style="position:absolute;top:10%;right:8%;display:flex;flex-direction:column;align-items:center;gap:2%">
+       <div style="width:1.8rem;height:1.8rem;border-radius:8px;background:#FA2A52;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(250,42,82,.5)"><img src="./forkfox-logo.png" style="width:70%" alt=""></div>
+       <span style="font-size:.26rem;color:#FA2A52;font-weight:800">ForkFox</span>
+      </div>
+      <!-- Yelp â€” bottom left -->
+      <div style="position:absolute;bottom:15%;left:12%;font-size:.28rem;color:rgba(255,255,255,.3);font-weight:700">Yelp</div>
+      <!-- Google â€” bottom right -->
+      <div style="position:absolute;bottom:18%;right:15%;font-size:.28rem;color:rgba(255,255,255,.3);font-weight:700">Google Maps</div>
+      <!-- TripAdvisor â€” top left -->
+      <div style="position:absolute;top:15%;left:8%;font-size:.28rem;color:rgba(255,255,255,.3);font-weight:700">TripAdvisor</div>
+      <!-- OpenTable â€” center left -->
+      <div style="position:absolute;top:42%;left:20%;font-size:.26rem;color:rgba(255,255,255,.25)">OpenTable</div>
+     </div>
+    </div>
+    <div class="fmt-badge">PITCH DECK Â· COMPETITIVE</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">PI04 Â· PITCH</div>
+    <div class="tile-title">Pitch Deck â€” Competitive Map</div>
+    <p class="tile-desc">2x2 quadrant. ForkFox owns AI Ã— dish-level â€” the empty top-right quadrant.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- ===== EMAIL (3) ===== -->
+<section class="sec" id="email">
+ <div class="sec-head">
+  <div class="sec-label">Email Headers</div>
+  <h2>3 Email Headers</h2>
+  <p>Welcome, weekly digest, and launch announcement email header designs.</p>
+ </div>
+ <div class="grid">
+
+  <!-- E01: Welcome Email -->
+  <article class="tile" data-num="E01" data-title="Email Header â€” Welcome" data-desc="Welcome email header. 'Your first ForkFox score is ready.' Warm welcome tone on dark bg.">
+   <div class="tile-preview" style="aspect-ratio:600/200">
+    <div style="position:absolute;inset:0;background:linear-gradient(120deg,#0f0f0f,#1a0508);display:flex;align-items:center;padding:5% 6%;overflow:hidden">
+     <div style="position:absolute;right:-5%;bottom:-20%;width:40%;height:140%;background:radial-gradient(ellipse,rgba(250,42,82,.15),transparent 60%)"></div>
+     <div style="flex-shrink:0;width:6%;aspect-ratio:1;border-radius:16%;background:#FA2A52;display:flex;align-items:center;justify-content:center;margin-right:4%"><img src="./forkfox-logo.png" style="width:70%" alt=""></div>
+     <div style="flex:1;z-index:1">
+      <div style="font-size:.3rem;color:rgba(255,255,255,.4);margin-bottom:1.5%">Welcome to ForkFox</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.65rem;color:#fff;margin-bottom:1.5%">Your first score is ready.</div>
+      <div style="font-size:.28rem;color:rgba(255,255,255,.4)">AI dish scoring Â· Philadelphia &amp; Bay Area</div>
+     </div>
+     <div style="flex-shrink:0;z-index:1;padding:.4em .9em;background:#FA2A52;border-radius:6px">
+      <span style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.32rem;color:#fff">See Your Score â†’</span>
+     </div>
+    </div>
+    <div class="fmt-badge">EMAIL HEADER Â· WELCOME</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">E01 Â· EMAIL</div>
+    <div class="tile-title">Welcome Email Header</div>
+    <p class="tile-desc">First-touch welcome. Score CTA, warm onboarding tone.</p>
+   </div>
+  </article>
+
+  <!-- E02: Weekly Digest -->
+  <article class="tile" data-num="E02" data-title="Email Header â€” Weekly Digest" data-desc="'This week's top dishes in Philadelphia.' Weekly newsletter header.">
+   <div class="tile-preview" style="aspect-ratio:600/200">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;align-items:center;padding:4% 6%;overflow:hidden">
+     <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FA2A52,#F97316)"></div>
+     <div style="flex:1;padding-left:4%">
+      <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:2%">
+       <img src="./forkfox-logo.png" style="width:.55rem;height:.55rem;opacity:.8" alt="">
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.38rem;color:#fff">Fork<span style="color:#F97316">Fox</span></span>
+       <span style="font-size:.28rem;color:rgba(255,255,255,.25)">Â· Weekly Digest</span>
+      </div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.6rem;color:#fff;margin-bottom:1.5%">This week's top dishes in Philadelphia</div>
+      <div style="font-size:.28rem;color:rgba(255,255,255,.35)">Week of May 20, 2026 Â· 5 dishes scored Â· 2 new restaurants added</div>
+     </div>
+     <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:1.5%">
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">9.4</div>
+      <div style="font-size:.24rem;color:rgba(255,255,255,.3)">Top score this week</div>
+     </div>
+    </div>
+    <div class="fmt-badge">EMAIL HEADER Â· WEEKLY</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">E02 Â· EMAIL</div>
+    <div class="tile-title">Weekly Digest Email Header</div>
+    <p class="tile-desc">Weekly newsletter header with top score callout. Left red accent bar.</p>
+   </div>
+  </article>
+
+  <!-- E03: Launch Announcement -->
+  <article class="tile" data-num="E03" data-title="Email Header â€” City Launch" data-desc="'ForkFox just landed in your city.' Launch announcement header.">
+   <div class="tile-preview" style="aspect-ratio:600/200">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#FA2A52,#c41c3c);display:flex;align-items:center;padding:5% 6%;overflow:hidden">
+     <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.2),rgba(0,0,0,.1))"></div>
+     <div style="flex-shrink:0;width:6%;aspect-ratio:1;border-radius:16%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;margin-right:4%;z-index:1"><img src="./forkfox-logo.png" style="width:70%" alt=""></div>
+     <div style="flex:1;z-index:1">
+      <div style="font-size:.28rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.5%;font-weight:700">Breaking</div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.65rem;color:#fff;margin-bottom:1.5%;line-height:1.1">ForkFox just landed in your city.</div>
+      <div style="font-size:.28rem;color:rgba(255,255,255,.7)">AI dish scoring is now live in San Francisco</div>
+     </div>
+     <div style="flex-shrink:0;z-index:1;padding:.4em .9em;background:#fff;border-radius:6px">
+      <span style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.32rem;color:#FA2A52">Explore Now â†’</span>
+     </div>
+    </div>
+    <div class="fmt-badge" style="background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)">EMAIL HEADER Â· LAUNCH</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">E03 Â· EMAIL</div>
+    <div class="tile-title">Launch Announcement Email Header</div>
+    <p class="tile-desc">Red gradient launch header. New city arrival announcement.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- ===== MISC (2) ===== -->
+<section class="sec" id="misc">
+ <div class="sec-head">
+  <div class="sec-label">Miscellaneous</div>
+  <h2>2 Misc Formats</h2>
+  <p>Business card and investor one-pager header.</p>
+ </div>
+ <div class="grid">
+
+  <!-- M01: Business Card -->
+  <article class="tile" data-num="M01" data-title="Business Card â€” Front" data-desc="3.5:2 landscape business card. Minimal dark with gradient accent line.">
+   <div class="tile-preview" style="aspect-ratio:3.5/2">
+    <div style="position:absolute;inset:0;background:#0a0a0a;display:flex;align-items:center;padding:6% 8%;overflow:hidden">
+     <div style="position:absolute;bottom:0;left:0;right:0;height:2.5%;background:linear-gradient(90deg,#FA2A52,#F97316)"></div>
+     <div style="position:absolute;right:-5%;top:-20%;width:40%;height:140%;background:radial-gradient(ellipse at 70% 50%,rgba(250,42,82,.08),transparent 65%)"></div>
+     <div style="flex:1;z-index:1">
+      <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:4%">
+       <div style="width:6%;aspect-ratio:1;border-radius:18%;background:#FA2A52;display:flex;align-items:center;justify-content:center"><img src="./forkfox-logo.png" style="width:75%" alt=""></div>
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff">Fork<span style="color:#F97316">Fox</span></span>
+      </div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:800;font-size:.42rem;color:#fff;margin-bottom:1.5%">Ali Mabsoute</div>
+      <div style="font-size:.28rem;color:rgba(255,255,255,.45);margin-bottom:3%">Co-Founder &amp; CEO</div>
+      <div style="font-size:.26rem;color:rgba(255,255,255,.3)">ali@forkfox.ai Â· forkfox.ai</div>
+     </div>
+    </div>
+    <div class="fmt-badge">BUSINESS CARD 3.5:2</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">M01 Â· MISC</div>
+    <div class="tile-title">Business Card â€” Front</div>
+    <p class="tile-desc">Minimal dark card with gradient bottom accent. Clean, masculine.</p>
+   </div>
+  </article>
+
+  <!-- M02: One-Pager Header -->
+  <article class="tile" data-num="M02" data-title="Investor One-Pager Header" data-desc="Top section of an investor one-pager. Logo, tagline, key stats in one tight band.">
+   <div class="tile-preview" style="aspect-ratio:8.5/3">
+    <div style="position:absolute;inset:0;background:linear-gradient(120deg,#0a0a0a,#130508);display:flex;align-items:stretch;overflow:hidden">
+     <!-- Left block -->
+     <div style="flex:2;display:flex;flex-direction:column;justify-content:center;padding:5% 4% 5% 6%">
+      <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:3%">
+       <div style="width:5%;aspect-ratio:1;border-radius:16%;background:#FA2A52;display:flex;align-items:center;justify-content:center"><img src="./forkfox-logo.png" style="width:70%" alt=""></div>
+       <span style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.55rem;color:#fff">Fork<span style="color:#F97316">Fox</span></span>
+       <span style="font-size:.24rem;color:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.15);padding:.1em .4em;border-radius:3px;margin-left:1%">SEED ROUND</span>
+      </div>
+      <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.6rem;color:#fff;line-height:1.1;margin-bottom:2%">AI dish scoring for every<br>restaurant in your city.</div>
+      <div style="font-size:.27rem;color:rgba(255,255,255,.35)">Patent pending Â· Philadelphia &amp; Bay Area Â· TestFlight beta live</div>
+     </div>
+     <!-- Divider -->
+     <div style="width:1px;background:rgba(255,255,255,.07);margin:5% 0"></div>
+     <!-- Right: stats -->
+     <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;padding:4%;gap:2%">
+      ${[['3.6K','Dishes'],['92','Restaurants'],['9.4','Top Score'],['4.8â˜…','Rating']].map(([v,l])=>`
+      <div style="display:flex;flex-direction:column;justify-content:center;padding:2% 3%;background:rgba(255,255,255,.03);border-radius:5px">
+       <div style="font-family:'Geologica',sans-serif;font-weight:900;font-size:.45rem;background:linear-gradient(135deg,#FA2A52,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent">${v}</div>
+       <div style="font-size:.24rem;color:rgba(255,255,255,.3)">${l}</div>
+      </div>`).join('')}
+     </div>
+    </div>
+    <div class="fmt-badge">ONE-PAGER HEADER</div>
+   </div>
+   <div class="tile-body">
+    <div class="tile-num">M02 Â· MISC</div>
+    <div class="tile-title">Investor One-Pager Header</div>
+    <p class="tile-desc">Top band of an investor one-pager. Logo + tagline + 4 KPIs.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="modal-inner">
+  <div class="modal-head">
+   <div>
+    <div class="modal-title">
+     <span class="num" id="modalNum">S01</span>
+     <span id="modalTitle">Title</span>
+    </div>
+    <p class="modal-desc" id="modalDesc">Description</p>
+   </div>
+   <button class="modal-close" id="modalClose" aria-label="Close">âœ•</button>
+  </div>
+  <div class="modal-frame-wrap">
+   <div class="modal-frame" id="modalFrame" style="width:100%;aspect-ratio:var(--modal-ar,8/5)"></div>
+  </div>
+ </div>
+</div>
+
+<!-- FOOTER -->
+<div class="pg1-footer">
+ <a href="index.html">â† Page 1 â€” 60 Landing Page Variations</a>
+</div>
+
+<div class="ff-toast" id="ffToast"></div>
+
+<script>
+(function(){
+ /* ---- TOAST ---- */
+ const toast=document.getElementById('ffToast');
+ function showToast(msg,dur){
+  toast.textContent=msg;toast.classList.add('show');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),dur||2800);
+ }
+
+ /* ---- DOWNLOAD BUTTON INJECT ---- */
+ document.querySelectorAll('.tile-preview').forEach(preview=>{
+  if(preview.querySelector('.dl-btn'))return;
+  const btn=document.createElement('button');
+  btn.className='dl-btn';
+  btn.title='Download this design';
+  btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  btn.addEventListener('click',function(e){
+   e.stopPropagation();
+   const tile=preview.closest('.tile');
+   const label=(tile?tile.dataset.num:'design').replace(/[^a-z0-9]/gi,'-').toLowerCase()||'design';
+   showToast('Capturingâ€¦',8000);
+   html2canvas(preview,{scale:3,useCORS:true,backgroundColor:'#0a0a0a',logging:false}).then(canvas=>{
+    canvas.toBlob(blob=>{
+     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='forkfox-'+label+'.png';a.click();
+     showToast('Downloaded forkfox-'+label+'.png');
+    });
+   }).catch(()=>showToast('Download failed â€” try serving via a local server'));
+  });
+  preview.appendChild(btn);
+ });
+
+ /* ---- MODAL ---- */
+ const modal=document.getElementById('modal');
+ const frame=document.getElementById('modalFrame');
+ const title=document.getElementById('modalTitle');
+ const desc=document.getElementById('modalDesc');
+ const num=document.getElementById('modalNum');
+ const close=document.getElementById('modalClose');
+
+ document.querySelectorAll('.tile').forEach(t=>{
+  t.addEventListener('click',function(e){
+   if(e.target.closest('.dl-btn'))return;
+   const preview=t.querySelector('.tile-preview');
+   // Match modal aspect ratio to tile
+   const style=window.getComputedStyle(preview);
+   const ar=style.aspectRatio||'8/5';
+   frame.style.setProperty('--modal-ar',ar);
+   frame.style.aspectRatio=ar;
+   // Copy HTML, strip download buttons
+   const tmp=document.createElement('div');
+   tmp.innerHTML=preview.innerHTML;
+   tmp.querySelectorAll('.dl-btn').forEach(el=>el.remove());
+   frame.innerHTML=tmp.innerHTML;
+   title.textContent=t.dataset.title||'';
+   desc.textContent=t.dataset.desc||'';
+   num.textContent=t.dataset.num||'';
+   modal.classList.add('open');
+   document.body.style.overflow='hidden';
+  });
+ });
+
+ const closeModal=()=>{modal.classList.remove('open');document.body.style.overflow=''};
+ close.addEventListener('click',closeModal);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+ /* ---- DOWNLOAD ALL ---- */
+ document.getElementById('dlAllBtn').addEventListener('click',async function(){
+  if(typeof JSZip==='undefined'){showToast('JSZip not loaded yet, try again');return;}
+  const tiles=Array.from(document.querySelectorAll('.tile'));
+  showToast('Capturing '+tiles.length+' designs â€” this may take a minuteâ€¦',60000);
+  const zip=new JSZip();
+  for(let i=0;i<tiles.length;i++){
+   const t=tiles[i];
+   const preview=t.querySelector('.tile-preview');
+   const label=((t.dataset.num||'design-'+i).replace(/[^a-z0-9]/gi,'-').toLowerCase());
+   try{
+    const canvas=await html2canvas(preview,{scale:2,useCORS:true,backgroundColor:'#0a0a0a',logging:false});
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+    zip.file('forkfox-collateral/'+label+'.png',blob);
+   }catch(err){console.warn('Skipped',label,err);}
+  }
+  const zipBlob=await zip.generateAsync({type:'blob'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(zipBlob);a.download='forkfox-collateral-24.zip';a.click();
+  showToast('Downloaded forkfox-collateral-24.zip (24 designs)');
+ });
+})();
+</script>
+</body>
+</html>
